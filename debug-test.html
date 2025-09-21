@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Test</title>
+</head>
+<body>
+    <div id="test-output"></div>
+    
+    <script src="js/questions.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const output = document.getElementById('test-output');
+            
+            try {
+                // Test if questions.js is loaded
+                if (typeof questionDatabase !== 'undefined') {
+                    output.innerHTML += '<p>✓ questionDatabase is loaded</p>';
+                } else {
+                    output.innerHTML += '<p>✗ questionDatabase not found</p>';
+                }
+                
+                // Test if getRandomQuestions function exists
+                if (typeof getRandomQuestions === 'function') {
+                    output.innerHTML += '<p>✓ getRandomQuestions function exists</p>';
+                    
+                    // Try to get questions
+                    const testQuestions = getRandomQuestions('aptitude', 5);
+                    output.innerHTML += '<p>✓ Got ' + testQuestions.length + ' aptitude questions</p>';
+                    
+                    if (testQuestions.length > 0) {
+                        output.innerHTML += '<p>First question: ' + testQuestions[0].question + '</p>';
+                    }
+                } else {
+                    output.innerHTML += '<p>✗ getRandomQuestions function not found</p>';
+                }
+                
+            } catch (error) {
+                output.innerHTML += '<p>Error: ' + error.message + '</p>';
+            }
+        });
+    </script>
+</body>
+</html>

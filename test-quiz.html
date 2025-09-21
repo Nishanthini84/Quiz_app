@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Quiz - IBM Quiz App</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .debug-info {
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-graduation-cap"></i>
+            IBM Quiz Test
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="quiz-wrapper">
+            <div class="quiz-header">
+                <h1>Test Quiz - <span id="categoryName">Aptitude</span></h1>
+                <div class="quiz-info">
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <span id="timeRemaining">30s</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-list-ol"></i>
+                        <span id="currentQuestionNum">1</span> / <span id="progressTotal">20</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="debug-info" id="debugInfo">
+                <h4>Debug Information:</h4>
+                <div id="debugContent">Loading...</div>
+            </div>
+
+            <div class="loading-state" id="loadingState">
+                <div class="loading-spinner">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading quiz questions...</p>
+                </div>
+            </div>
+
+            <div class="quiz-content" id="quizContent" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+                <div class="question-container">
+                    <div class="question-number">
+                        Question <span id="questionNumber">1</span>
+                    </div>
+                    <div class="question-text" id="questionText">
+                        Loading question...
+                    </div>
+                </div>
+
+                <div class="options-container" id="optionsContainer">
+                    <!-- Options will be dynamically loaded -->
+                </div>
+
+                <div class="quiz-navigation">
+                    <button class="btn btn-outline" id="prevBtn" onclick="quiz.previousQuestion()">
+                        <i class="fas fa-chevron-left"></i> Previous
+                    </button>
+                    <button class="btn btn-primary" id="nextBtn" onclick="quiz.nextQuestion()">
+                        Next <i class="fas fa-chevron-right"></i>
+                    </button>
+                    <button class="btn btn-success" id="submitBtn" onclick="quiz.submitQuiz()" style="display: none;">
+                        <i class="fas fa-check"></i> Submit Quiz
+                    </button>
+                </div>
+            </div>
+
+            <div class="quiz-summary" id="quizSummary" style="display: none;">
+                <!-- Quiz summary will be displayed here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Load scripts in correct order -->
+    <script src="js/questions.js"></script>
+    <script src="js/quiz.js"></script>
+    
+    <script>
+        // Test script
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Test page loaded');
+            
+            // Set up test environment
+            sessionStorage.setItem('selectedCategory', 'aptitude');
+            
+            // Debug information
+            function updateDebugInfo() {
+                const debugContent = document.getElementById('debugContent');
+                const info = [
+                    `questionDatabase available: ${typeof questionDatabase !== 'undefined'}`,
+                    `getRandomQuestions available: ${typeof getRandomQuestions !== 'undefined'}`,
+                    `QuizEngine available: ${typeof QuizEngine !== 'undefined'}`,
+                    `Selected category: ${sessionStorage.getItem('selectedCategory')}`,
+                    `Questions count: ${typeof questionDatabase !== 'undefined' ? Object.keys(questionDatabase).length : 'N/A'}`
+                ];
+                
+                if (typeof questionDatabase !== 'undefined') {
+                    info.push(`Categories available: ${Object.keys(questionDatabase).join(', ')}`);
+                    if (questionDatabase.aptitude) {
+                        info.push(`Aptitude questions: ${questionDatabase.aptitude.length}`);
+                    }
+                }
+                
+                debugContent.innerHTML = info.join('<br>');
+            }
+            
+            // Update debug info
+            updateDebugInfo();
+            
+            // Initialize quiz after a short delay
+            setTimeout(() => {
+                try {
+                    if (typeof QuizEngine !== 'undefined') {
+                        window.quiz = new QuizEngine();
+                        console.log('Quiz engine created successfully');
+                        updateDebugInfo();
+                    } else {
+                        console.error('QuizEngine not available');
+                        document.getElementById('debugContent').innerHTML += '<br><strong style="color: red;">ERROR: QuizEngine not available</strong>';
+                    }
+                } catch (error) {
+                    console.error('Error creating quiz:', error);
+                    document.getElementById('debugContent').innerHTML += `<br><strong style="color: red;">ERROR: ${error.message}</strong>`;
+                }
+            }, 500);
+        });
+    </script>
+</body>
+</html>

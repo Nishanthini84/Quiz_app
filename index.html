@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz App - Students & Educators Interactive Tool</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>QuizMaster</span>
+                </div>
+                <nav class="nav-menu">
+                    <a href="#" id="darkModeToggle" class="nav-link">
+                        <i class="fas fa-moon"></i>
+                    </a>
+                    <a href="#" id="userProfile" class="nav-link user-profile">
+                        <i class="fas fa-user"></i>
+                        <span id="userName">Guest</span>
+                    </a>
+                    <a href="#" id="logoutBtn" class="nav-link logout-btn" style="display: none;">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+                <div class="welcome-content">
+                    <h1 class="main-title">Welcome to QuizMaster</h1>
+                    <p class="subtitle">Test your knowledge across multiple categories and improve your skills</p>
+                    <div class="stats-container">
+                        <div class="stat-item">
+                            <i class="fas fa-brain"></i>
+                            <span>150+ Questions</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-categories"></i>
+                            <span>4 Categories</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Timed Quizzes</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Categories Section -->
+            <section class="categories-section">
+                <h2 class="section-title">Choose Your Category</h2>
+                <div class="categories-grid" id="categoriesGrid">
+                    <div class="category-card" data-category="aptitude">
+                        <div class="category-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <h3>Aptitude</h3>
+                        <p>Math, Logic & Puzzles</p>
+                        <div class="category-stats">
+                            <span class="question-count">40 Questions</span>
+                            <span class="difficulty">Mixed Difficulty</span>
+                        </div>
+                        <button class="start-quiz-btn">Start Quiz</button>
+                    </div>
+
+                    <div class="category-card" data-category="coding">
+                        <div class="category-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3>Coding</h3>
+                        <p>Algorithms & Data Structures</p>
+                        <div class="category-stats">
+                            <span class="question-count">35 Questions</span>
+                            <span class="difficulty">Intermediate</span>
+                        </div>
+                        <button class="start-quiz-btn">Start Quiz</button>
+                    </div>
+
+                    <div class="category-card" data-category="communication">
+                        <div class="category-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3>Communication</h3>
+                        <p>English Grammar & Vocabulary</p>
+                        <div class="category-stats">
+                            <span class="question-count">30 Questions</span>
+                            <span class="difficulty">All Levels</span>
+                        </div>
+                        <button class="start-quiz-btn">Start Quiz</button>
+                    </div>
+
+                    <div class="category-card" data-category="general">
+                        <div class="category-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h3>General Knowledge</h3>
+                        <p>History, Science & Current Affairs</p>
+                        <div class="category-stats">
+                            <span class="question-count">45 Questions</span>
+                            <span class="difficulty">Mixed</span>
+                        </div>
+                        <button class="start-quiz-btn">Start Quiz</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Leaderboard Section -->
+            <section class="leaderboard-section">
+                <h2 class="section-title">Leaderboard</h2>
+                <div class="leaderboard-container" id="leaderboardContainer">
+                    <div class="leaderboard-header">
+                        <span>Rank</span>
+                        <span>Player</span>
+                        <span>Category</span>
+                        <span>Score</span>
+                    </div>
+                    <div class="leaderboard-list" id="leaderboardList">
+                        <!-- Leaderboard entries will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2025 QuizMaster. Built for Students & Educators.</p>
+        </footer>
+    </div>
+
+    <!-- Authentication Modal -->
+    <div class="modal-overlay" id="authModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Welcome to QuizMaster</h2>
+                <button class="close-modal" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- Login Form -->
+                <form class="auth-form" id="loginForm">
+                    <h3>Login</h3>
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Login</button>
+                    <p class="auth-switch">Don't have an account? <a href="#" id="showSignup">Sign up</a></p>
+                </form>
+
+                <!-- Signup Form -->
+                <form class="auth-form" id="signupForm" style="display: none;">
+                    <h3>Sign Up</h3>
+                    <div class="form-group">
+                        <label for="signupName">Full Name</label>
+                        <input type="text" id="signupName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupEmail">Email</label>
+                        <input type="email" id="signupEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <input type="password" id="signupPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="userType">I am a:</label>
+                        <select id="userType" required>
+                            <option value="">Select...</option>
+                            <option value="student">Student</option>
+                            <option value="educator">Educator</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="auth-btn">Sign Up</button>
+                    <p class="auth-switch">Already have an account? <a href="#" id="showLogin">Login</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
